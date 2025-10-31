@@ -1,0 +1,80 @@
+﻿ndef "LIST" {
+define("LIST",true);
+
+
+struct List(arr: array);
+
+fn List::get(self: List,index: int) {
+	return self.arr[index];
+}
+fn List::set(self: List,index: int,value: any) {
+	self.arr[index]=value;
+}
+fn List::length(self: List) {
+	return arrlen(self.arr);
+}
+fn List::append(self: List, value: any) {
+	self.reserve(self.length() + 1);
+	self.arr[self.length()-1]=value;
+}
+fn List::remove(self: List, index: int) {
+	if (index < 0 || index >= self.length()) {
+		return;
+	}
+	
+	var newArr = array(self.length() - 1);
+	var j = 0;
+	for (var i = 0; i < self.length(); i = i + 1) {
+		if (i != index) {
+			newArr[j] = self.arr[i];
+			j = j + 1;
+		}
+	}
+	self.arr = newArr;
+}
+fn List::reserve(self: List, new_capacity: int) {
+	if (new_capacity <= self.length()) {
+		return;
+	}
+	
+	var newArr = array(new_capacity);
+	for (var i = 0; i < self.length(); i = i + 1) {
+		newArr[i] = self.arr[i];
+	}
+	self.arr = newArr;
+}
+fn List::subarray(self: List, start: int, end: int) {
+	if (start < 0) {
+		start = 0;
+	}
+	if (end > self.length()) {
+		end = self.length();
+	}
+	
+	var newArr = empty_array(end - start);
+	var j = 0;
+	for (var i = start; i < end; i = i + 1) {
+		newArr[j] = self.arr[i];
+		j = j + 1;
+	}
+	return List(newArr);
+}
+fn List::to_string(self: List) {
+	var result = "List[";
+	for (var i = 0; i < self.length(); i = i + 1) {
+		result = result + to_string(self.arr[i]);
+		if (i < self.length() - 1) {
+			result = result + ", ";
+		}
+	}
+	result = result + "]";
+	return result;
+}
+fns List::list(){
+	return List(array(0));
+}
+
+
+
+}
+

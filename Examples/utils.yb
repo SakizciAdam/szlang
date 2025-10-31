@@ -1,0 +1,12 @@
+﻿ndef "UTILS" {
+define("UTILS",true);
+include("./Examples/list.yb");
+
+struct Utils();
+
+fns Utils::printList(n: List){
+	for(var i= 0; i < n.length(); i = i + 1){
+		println("Number: " + n.get(i));
+	}
+}
+}

@@ -1,0 +1,66 @@
+﻿ndef "STRING" {
+define("STRING",true);
+
+struct String(str: string);
+
+fn String::get(self: String,index: int) {
+	return self.str[index];
+}
+fn String::set(self: String,index: int,value: int) {
+	self.str[index]=value;
+}
+fn String::length(self: String) {
+	return strlen(self.str);
+}
+
+fn String::substring(self: String, start: int, end: int) {
+    var result = "";
+    if(end > self.length()) {
+        end = self.length();
+    }
+
+    for (var i = start; i < end; i = i + 1) {
+        result = result + self.str[i];
+    }
+   
+    return String(result);
+}
+fn String::replace(self: String, o: String, n: String) {
+    var result = "";
+    var old=String(o);
+    var new=String(n);
+
+    for (var i = 0; i < self.length(); i=i) {
+        var matched = true;
+
+        for (var j = 0; j < old.length(); j = j + 1) {
+            if (i + j >= self.length() || self.str[i + j] != old.str[j]) {
+                matched = false;
+                break;
+            }
+        }
+
+        if (matched) {
+            for (var k = 0; k < new.length(); k = k + 1) {
+                result = result + new.str[k];
+            }
+            i = i + old.length(); 
+        } else {
+            result = result + self.str[i];
+            i = i + 1;
+        }
+    }
+
+    return String(result);
+}
+fn String::reverse(self: String) {
+    var result = "";
+    for (var i = self.length() - 1; i >= 0; i = i - 1) {
+        result = result + self.str[i];
+    }
+    return String(result);
+}
+}
+
+
+

@@ -1,0 +1,18 @@
+﻿notdef "STOPWATCH" {
+define("STOPWATCH");
+
+struct Stopwatch(start: long);
+
+fn Stopwatch::elapsed(self: Stopwatch) {
+	return millis() - self.start;
+}
+
+fn Stopwatch::reset(self: Stopwatch) {
+	self.start = millis();
+}
+
+fn new_stopwatch() {
+	return Stopwatch(millis());
+}
+
+}

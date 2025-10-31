@@ -1,0 +1,12 @@
+﻿ndef "MAP" {
+define("MAP");
+
+
+struct Map(keys: array, values: array);
+
+//TODO Add map
+
+
+
+}
+
