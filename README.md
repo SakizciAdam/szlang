@@ -1,0 +1,2 @@
+# szlang
+Interpreted language
